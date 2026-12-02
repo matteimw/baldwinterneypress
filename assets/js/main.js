@@ -244,7 +244,7 @@ function renderBooks(limit) {
           <div class="book-meta">${b.author ? `By ${b.author}` : ""}${b.formats ? " · " + b.formats : ""}</div>
           ${b.description ? `<p>${b.description}</p>` : ""}
           <div class="card-actions">
-            <a class="btn btn-amazon btn-sm" href="${b.amazon}" target="_blank" rel="nofollow sponsored noopener">🛒 Buy on Amazon</a>
+            ${b.amazon ? `<a class="btn btn-amazon btn-sm" href="${b.amazon}" target="_blank" rel="nofollow sponsored noopener">🛒 Buy on Amazon</a>` : `<span class="btn btn-outline btn-sm" aria-disabled="true" style="cursor:default">📘 Coming soon to Kindle</span>`}
             ${b.spotify ? `<a class="btn btn-spotify btn-sm" href="${b.spotify}" target="_blank" rel="noopener">🎧 Listen on Spotify</a>` : ""}
             ${b.otherLink ? `<a class="btn btn-outline btn-sm" href="${b.otherLink}" target="_blank" rel="noopener">${b.otherLinkLabel || "Also available"}</a>` : ""}
           </div>

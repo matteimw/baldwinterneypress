@@ -11,10 +11,7 @@
 
    Ordered newest release first (per Mark's "put latest on top"), using
    the "Prepared:" / event dates on each book's own KDP metadata sheet:
-     The Chip Question              — prepared 2026-12-02 (newest; Amazon
-                                      link not live yet, so the card shows
-                                      "Coming soon to Kindle" until `amazon`
-                                      is filled in)
+     The Chip Question              — added 2026-12-02 (newest)
      AI Automation for Small Business Owners — added 2026-10-21 (
                                       Secure AI Field Guides series)
      AI for Parents                 — added 2026-10-21 (Secure AI Field Guides)
@@ -37,7 +34,7 @@ const BOOKS = [
       "What Congress Is Asking About AI Chips, China and National Security. On December 1, 2026, Nvidia's CEO answered questions from House leaders in a closed-door interview, with public Senate testimony to follow. This short, nonpartisan explainer walks through what AI chips do and why governments care who buys them, how U.S. export controls work and where enforcement can fail, what was said in the testimony, how Republicans and Democrats reacted, and what remains disputed, with a who's-who, a glossary and a guide to reading the next headline.",
     cover: "assets/images/books/the-chip-question-cover.jpg",
     icon: "💾",
-    amazon: "", // add the Amazon link once the Kindle edition is live
+    amazon: "https://link.amazon/B05PA3tQ0",
   },
   {
     title: "AI Automation for Small Business Owners",

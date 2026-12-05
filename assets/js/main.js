@@ -14,7 +14,7 @@ function renderHeader() {
   if (!mount) return;
   const active = currentPage();
   const links = NAV_LINKS.map(
-    (l) => `<a href="${l.href}"${l.href === active ? ' class="active"' : ""}>${l.label}</a>`
+    (l) => `<a href="${l.href}"${l.href === active ? ' class="active"' : ""}>${l.label.replace("&", "&amp;")}</a>`
   ).join("");
 
   mount.innerHTML = `
@@ -65,8 +65,9 @@ function renderFooter() {
         <a href="cyber-elementary.html">Cyber Elementary</a>
         <a href="managed-security-buyers.html">MSS Buyers Guide</a>
         <a href="trendy-topical.html">Trendy Topical</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+        <a href="fiction.html">Fiction &amp; Memoir</a>
+        <a href="authors.html">Authors</a>
+        <a href="about.html">About &amp; Contact</a>
         <a href="mailto:${SITE_CONFIG.contactEmail}">${SITE_CONFIG.contactEmail}</a>
       </div>
     </div>
@@ -106,7 +107,7 @@ function renderSignupSection() {
     ? `<div class="ml-embedded" data-form="${SITE_CONFIG.mailerLiteFormId}"></div>`
     : `<div class="signup-fallback">
          <p>Want to hear about new releases first?</p>
-         <a class="btn btn-primary" href="contact.html">✉️ Get in touch to join the list</a>
+         <a class="btn btn-primary" href="about.html#contact">✉️ Get in touch to join the list</a>
        </div>`;
 
   const section = document.createElement('section');

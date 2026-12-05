@@ -12,8 +12,10 @@ familiar.
 index.html                     Home page — both lines of business, MSS Buyers Guide teaser, About, Cyber Elementary cross-link, Contact
 books.html                     General catalog: the milk books + The "COMP"rehensive Guide
 managed-security-buyers.html   MSS Buyers Guide hub: series intro, link to all issues on BTC, author bio
-about.html                     Full About Us + founder note + Cyber Elementary
-contact.html                   Contact info (mailto — this is a static site, no server-side form)
+fiction.html                   Fiction & Memoir: memoir, literary fiction and YA (Hastiin + About Laura, Hastiin share image)
+authors.html                   All author bios (Laura Lofgreen, James, Mark and Rachel Mattei)
+about.html                     About & Contact: about us, author teaser, contact box (#contact)
+contact.html                   Redirect only: sends old links to about.html#contact
 privacy-policy.html            Basic privacy policy + affiliate disclosure
 terms-and-conditions.html      Basic terms
 CNAME                          Tells GitHub Pages this site should answer to baldwinterneypress.com
@@ -126,3 +128,14 @@ Every page has a **Share** button at the right end of the menu and a **Share thi
 - Change the share message, site address or X hashtags in the `share:` block of `assets/js/config.js`.
 - Shared links carry `utm_source=<platform>&utm_medium=social&utm_campaign=share_button` so analytics can show where visitors came from.
 - Link-preview tags (the picture/title/description Facebook, LinkedIn and X show) are written into each page's `<head>` by `node tools/add-social-tags.js`. Run it again after adding a new page. To change the preview picture, replace `assets/images/social/share-card.png` (1200×630).
+
+
+## Fiction & Memoir and Hastiin (added 2026-12-05)
+
+- When Hastiin pre-orders open, edit `fiction.html`: replace the
+  "Notify me" button with the retailer links.
+- The blurb is the short description. Swap in the long blurb once
+  Laura picks one of Options A–D.
+- A page can have its own link-preview picture: put
+  `<meta name="social-image" content="assets/images/social/NAME.jpg" data-alt="..." />`
+  in its head (1200×630), then run `node tools/add-social-tags.js`.

@@ -18,7 +18,7 @@ const path = require("path");
 const SITE = "https://baldwinterneypress.com";
 const IMAGE = SITE + "/assets/images/social/share-card.png";
 const IMAGE_ALT = "Baldwin Terney Press — children's books, Cyber Elementary and the Managed Security Buyers Guide";
-const SKIP = new Set(["404.html"]);
+const SKIP = new Set(["404.html", "contact.html"]); // contact.html is now a redirect to about.html#contact
 
 const root = path.join(__dirname, "..");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -30,6 +30,11 @@ for (const file of fs.readdirSync(root).filter((f) => f.endsWith(".html") && !SK
   let html = fs.readFileSync(full, "utf8");
   const title = unesc(((html.match(/<title>([^<]*)<\/title>/i) || [])[1] || "Baldwin Terney Press").trim());
   const desc = unesc(((html.match(/<meta\s+name="description"\s+content="([^"]*)"/i) || [])[1] || "").trim());
+  // Optional per-page picture: <meta name="social-image" content="assets/..." data-alt="..." />
+  // (1200x630). Pages without it use the site-wide share card.
+  const own = html.match(/<meta\s+name="social-image"\s+content="([^"]*)"(?:\s+data-alt="([^"]*)")?/i);
+  const image = own ? `${SITE}/${own[1].replace(/^\//, "")}` : IMAGE;
+  const imageAlt = own && own[2] ? unesc(own[2]) : IMAGE_ALT;
   const url = (html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i) || [])[1] || `${SITE}/${file === "index.html" ? "" : file}`;
 
   const block = [
@@ -39,14 +44,14 @@ for (const file of fs.readdirSync(root).filter((f) => f.endsWith(".html") && !SK
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(desc)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
-    `<meta property="og:image" content="${IMAGE}" />`,
+    `<meta property="og:image" content="${image}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="${esc(IMAGE_ALT)}" />`,
+    `<meta property="og:image:alt" content="${esc(imageAlt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(title)}" />`,
     `<meta name="twitter:description" content="${esc(desc)}" />`,
-    `<meta name="twitter:image" content="${IMAGE}" />`,
+    `<meta name="twitter:image" content="${image}" />`,
     "<!-- SOCIAL-TAGS:END -->",
   ].join("\n");
 

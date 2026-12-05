@@ -676,3 +676,85 @@ body.share-open { overflow: hidden; }
   .share-grid { grid-template-columns: 1fr; }
   .header-inner .brand { font-size: 0.98rem; }
 }
+
+
+/* ---------- Authors page, Fiction & Memoir, Hastiin (added 2026-12-05) ---------- */
+.author-grid.two { grid-template-columns: repeat(2, 1fr); }
+.author-grid.two .bio-avatar { width: 120px; height: 120px; }
+.bio-card { scroll-margin-top: 90px; }
+.bio-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+.bio-card p { text-align: left; }
+
+.author-chips { display: flex; flex-wrap: wrap; gap: 14px; }
+.author-chip {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 999px;
+  padding: 6px 16px 6px 6px; color: var(--text); font-weight: 600; text-decoration: none;
+}
+.author-chip:hover { border-color: var(--border-light); }
+.author-chip img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+
+.feature-hero { grid-template-columns: 1.25fr 0.75fr; align-items: center; }
+.feature-cover img, .feature-book-cover img {
+  width: 100%; height: auto; display: block; border-radius: 6px;
+  box-shadow: 0 14px 34px rgba(43, 33, 23, 0.28);
+}
+.feature-cover { max-width: 340px; justify-self: center; }
+.book-title-xl { font-size: clamp(2.6rem, 6vw, 4rem); margin-bottom: 6px; }
+.tagline { font-family: var(--font-heading); font-style: italic; font-size: 1.3rem; color: var(--accent); margin: 0 0 6px; }
+.tagline-sm { font-family: var(--font-heading); font-style: italic; color: var(--accent); margin: 0 0 8px; }
+.byline { font-weight: 600; color: var(--text-muted); margin: 0 0 14px; }
+
+.book-facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; margin: 10px 0 0; font-size: 0.94rem; }
+.book-facts dt { font-weight: 700; color: var(--text); }
+.book-facts dd { margin: 0; color: var(--text-muted); }
+.content-note {
+  margin-top: 16px; padding: 12px 14px; border-left: 3px solid var(--gold);
+  background: var(--bg-alt); border-radius: var(--radius-sm); font-size: 0.9rem; color: var(--text-muted);
+}
+.author-photo img { width: 100%; max-width: 360px; height: auto; border-radius: var(--radius); display: block; box-shadow: var(--shadow-card); }
+.fine-print { font-size: 0.8rem; color: var(--text-faint); margin-top: 16px; }
+
+.feature-book {
+  display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: center;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
+}
+.feature-book h3 { font-size: 2rem; margin: 10px 0 4px; }
+.feature-book .book-meta { font-size: 0.88rem; color: var(--text-faint); margin-bottom: 10px; }
+.coming-pill {
+  display: inline-block; background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.genre-now { margin-top: 12px !important; font-size: 0.86rem !important; font-weight: 600; color: var(--text-faint); }
+.coming-strip .family-card img { width: 96px; border-radius: 4px; box-shadow: 0 6px 16px rgba(43,33,23,0.22); }
+
+@media (max-width: 980px) {
+  .feature-hero { grid-template-columns: 1fr; }
+  .feature-cover { order: -1; max-width: 240px; }
+  .author-grid.two { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .feature-book { grid-template-columns: 1fr; padding: 20px; }
+  .feature-book-cover { max-width: 220px; margin: 0 auto; }
+  .book-facts { grid-template-columns: 1fr; gap: 2px; }
+  .book-facts dd { margin-bottom: 8px; }
+}
+
+.feature-author {
+  display: grid; grid-template-columns: 160px 1fr; gap: 28px; align-items: start;
+  margin-top: 22px; padding: 28px; background: var(--bg-alt);
+  border: 1px solid var(--border); border-radius: var(--radius);
+}
+.feature-author img { width: 160px; height: 160px; object-fit: cover; object-position: top; border-radius: 50%; border: 3px solid var(--bg-card); }
+.feature-author h3 { margin-bottom: 8px; }
+.feature-author p { color: var(--text-muted); font-size: 0.95rem; }
+#hastiin, #about-laura { scroll-margin-top: 100px; }
+@media (max-width: 640px) {
+  .feature-author { grid-template-columns: 1fr; padding: 20px; text-align: center; }
+  .feature-author img { margin: 0 auto; width: 130px; height: 130px; }
+  .feature-author p { text-align: left; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.coming-heading { color: var(--accent); font-size: clamp(2rem, 4vw, 2.6rem); margin: 0; }

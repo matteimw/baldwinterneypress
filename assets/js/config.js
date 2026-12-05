@@ -37,8 +37,9 @@ const NAV_LINKS = [
   { href: "index.html", label: "Home" },
   { href: "books.html", label: "Children's Books" },
   { href: "cyber-elementary.html", label: "Cyber Elementary" },
-  { href: "managed-security-buyers.html", label: "Managed Security Buyers Guide" },
+  { href: "managed-security-buyers.html", label: "MSS Buyers Guide" },
   { href: "trendy-topical.html", label: "Trendy Topical" },
-  { href: "about.html", label: "About" },
-  { href: "contact.html", label: "Contact" },
+  { href: "fiction.html", label: "Fiction & Memoir" },
+  { href: "authors.html", label: "Authors" },
+  { href: "about.html", label: "About & Contact" },
 ];
